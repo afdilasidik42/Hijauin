@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hijauin - Merawat Tanaman Jadi Mudah dengan Teknologi</title>
+    
+    <!-- Bootstrap 5.3.1 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnJFbW2Sj/K0Ie9Kz/68" crossorigin="anonymous">
+    
+    <!-- Font Awesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" xintegrity="sha512-z3gLPD7yKnf1iI71Y+YF810yQ/yY+n4M7R5P7P5lYgL1f4X3p4x/k+BwVpYV6kF2gA4g4/2/R8/v3/" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Font: Inter (Clean and Readable) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS for Styling & Dark Mode -->
+    <style>
+        :root {
+            /* Warna Disesuaikan untuk Tema Agritech & Modern */
+            --hijauin-primary: #4CAF50; 
+            --hijauin-accent: #00BCD4; 
+            --hijauin-dark: #212529; 
+            --hijauin-light: #f8f9fa; 
+            --hijauin-white: #ffffff;
+            --hijauin-card-light: #ffffff;
+            --hijauin-card-dark: #1e1e1e;
+        }
+
+        /* Default Light Mode */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--hijauin-light);
+            color: var(--hijauin-dark);
+            transition: background-color 0.4s, color 0.4s;
+        }
+        
+        /* Utility for Padding Consistency */
+        .page-section {
+            padding: 8rem 0;
+        }
+
+        /* Navbar Styling */
+        .navbar-custom {
+            background-color: var(--hijauin-white);
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+            border-bottom: 3px solid var(--hijauin-primary);
+        }
+
+        /* Custom Button for Primary (Green) */
+        .btn-cta-primary {
+            background-color: var(--hijauin-primary);
+            border-color: var(--hijauin-primary);
+            font-weight: 500;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-cta-primary:hover {
+            background-color: #388E3C;
+            border-color: #388E3C;
+            transform: translateY(-2px);
+        }
+
+        /* Custom Button for Secondary (Aqua/Accent) */
+        .btn-cta-secondary {
+            background-color: var(--hijauin-accent);
+            border-color: var(--hijauin-accent);
+            color: var(--hijauin-dark);
+            font-weight: 500;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-cta-secondary:hover {
+            background-color: #008C9E;
+            border-color: #008C9E;
+            transform: translateY(-2px);
+            color: var(--hijauin-white);
+        }
+
+        /* B. Hero Section Styling */
+        .masthead {
+            position: relative;
+            /* Placeholder Background Image */
+            background-image: url('https://static.vecteezy.com/system/resources/previews/049/201/225/large_2x/lush-green-indoor-plants-displayed-overhead-in-a-natural-setting-with-varied-leaf-textures-and-shades-photo.jpeg'); 
+            background-position: center;
+            background-size: cover;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .masthead-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); 
+        }
+        .masthead-content {
+            position: relative;
+            z-index: 2;
+        }
+        .masthead h1 {
+            font-weight: 900;
+            font-size: 3.5rem;
+        }
+        .masthead p {
+            font-weight: 300;
+            font-size: 1.5rem;
+        }
+        /* Mobile adjustment for Hero text */
+        @media (max-width: 991.98px) {
+            .masthead h1 {
+                font-size: 2.5rem;
+            }
+            .masthead p {
+                font-size: 1.15rem;
+            }
+            .masthead {
+                 min-height: 80vh;
+            }
+        }
+
+        /* C. Card Feature Hover */
+        .card-feature {
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            border: 1px solid rgba(0,0,0,.1);
+            border-radius: 12px;
+        }
+        .card-feature:hover {
+            transform: translateY(-8px); /* Efek lift lebih jelas */
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.2); /* Shadow hijau */
+            border-color: var(--hijauin-primary);
+        }
+        .icon-feature {
+            color: var(--hijauin-primary);
+        }
+
+        /* Styling for Dark Mode (Perfected) */
+        body.dark-mode {
+            background-color: #0d0d0d;
+            color: var(--hijauin-white);
+        }
+        .dark-mode .navbar-custom {
+            background-color: #1a1a1a;
+            box-shadow: 0 2px 8px rgba(0,0,0,.4);
+        }
+        .dark-mode .nav-link, .dark-mode .navbar-brand, .dark-mode .dropdown-item, .dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5 {
+            color: var(--hijauin-white) !important;
+        }
+        .dark-mode .card, .dark-mode .list-group-item {
+            background-color: var(--hijauin-card-dark);
+            border-color: #333;
+            color: var(--hijauin-white);
+        }
+        .dark-mode .card-feature {
+            border: 1px solid #333;
+        }
+        .dark-mode .form-control {
+            background-color: #2a2a2a;
+            color: var(--hijauin-white);
+            border-color: #444;
+        }
+        .dark-mode footer {
+            background-color: #1a1a1a;
+            border-top: 1px solid #333;
+        }
+        .dark-mode .masthead-overlay {
+            background: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+    
+    <!-- A. Header & Navigation: Navbar Responsive -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3 navbar-custom" id="mainNav">
+        <div class="container px-4">
+            <!-- Logo Hijauin -->
+            <a class="navbar-brand fw-bold" href="#page-top">
+                <span style="color: var(--hijauin-primary);"><i class="fas fa-leaf me-1"></i></span> Hijauin
+            </a>
+            
+            <!-- Navbar Toggle for Mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navbar Items, Search, and Buttons -->
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalog">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#community">Komunitas</a></li>
+                    <li class="nav-item dropdown">
+                        <!-- Navbar with Dropdown -->
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Lainnya</a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#testimonials">Testimoni</a></li>
+                            <li><a class="dropdown-item" href="#contact">Contact</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- Search Bar (Forms) -->
+                <form class="d-flex me-3 mt-3 mt-lg-0">
+                    <input class="form-control form-control-sm me-2 rounded-pill" type="search" placeholder="Cari Tanaman..." aria-label="Search">
+                    <button class="btn btn-outline-success btn-sm rounded-pill" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                
+                <!-- Login/Register Buttons -->
+                <button class="btn btn-outline-primary btn-sm me-2 mt-2 mt-lg-0 rounded-pill" type="button">Login</button>
+                <button class="btn btn-cta-primary btn-sm text-white mt-2 mt-lg-0 rounded-pill" type="button">Register</button>
+                
+                <!-- Dark Mode Toggle -->
+                <button class="btn btn-link ms-2 mt-2 mt-lg-0" id="darkModeToggle" type="button" title="Ganti Mode Gelap/Terang">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- B. Hero Section (Final Perfected Layout) -->
+    <header class="masthead text-white" id="page-top" style="background-image: url('https://static.vecteezy.com/system/resources/previews/049/201/225/large_2x/lush-green-indoor-plants-displayed-overhead-in-a-natural-setting-with-varied-leaf-textures-and-shades-photo.jpeg');">
+        <div class="masthead-overlay"></div>
+        <div class="container px-4 masthead-content py-5">
+            <div class="row align-items-center">
+                
+                <!-- Left Column (Desktop: Text and CTA) -->
+                <div class="col-lg-7 text-center text-lg-start mb-5 mb-lg-0">
+                    <!-- Headline -->
+                    <h1 class="text-uppercase mb-4 fw-bolder">Merawat Tanaman Jadi Mudah dengan Teknologi</h1>
+                    <!-- Subhead -->
+                    <p class="mb-5 lead opacity-75">Aplikasi pintar untuk pengguna pemula dengan fitur pemindaian kamera dan chatbot cerdas, didukung data tanaman Nusantara.</p>
+                    
+                    <!-- CTA Buttons -->
+                    <a class="btn btn-cta-primary btn-xl text-uppercase me-3 mb-2 mb-md-0 rounded-pill shadow" href="#contact"><i class="fas fa-download me-2"></i> Download App</a>
+                    <a class="btn btn-outline-light btn-xl text-uppercase rounded-pill shadow" href="#demo"><i class="fas fa-flask me-2"></i> Demo Features</a>
+                </div>
+
+                <!-- Right Column (Desktop: Visual Mockup) -->
+                <div class="col-lg-5 d-flex justify-content-center">
+                    <!-- Simulating a mobile app preview image (shadows/borders for realism) -->
+                     <img src="Home.jpg" class="img-fluid rounded-3 shadow-lg" alt="Mobile App Mockup" style="border: 10px solid #ffffff; max-width: 50%;">
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- C. Features Section (Grid Layout) -->
+    <section class="page-section" id="features">
+        <div class="container px-4">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Fitur Unggulan Kami</h2>
+                <h3 class="text-muted">Solusi komprehensif dari jurnal penelitian, diwujudkan dalam aplikasi cerdas.</h3>
+            </div>
+            
+            <!-- Grid System: Responsive 4-col (Desktop), 2-col (Tablet), 1-col (Mobile) -->
+            <div class="row text-center g-4">
+                
+                <!-- Feature 1: Plant Identification -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-camera fa-3x mb-3 icon-feature"></i>
+                        <h4 class="my-3">Pemindaian Tanaman</h4>
+                        <p class="text-muted small">Kenali tanaman dan penyakitnya secara instan, akurat, dan visual.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Disease Detection -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-shield-alt fa-3x mb-3 icon-feature" style="color: #dc3545;"></i>
+                        <h4 class="my-3">Deteksi Penyakit Cepat</h4>
+                        <p class="text-muted small">Diagnosis dini penyakit daun dan hama, dilengkapi langkah pencegahan.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Plant Catalog -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-book-open fa-3x mb-3 icon-feature" style="color: #ffc107;"></i>
+                        <h4 class="my-3">Katalog Nusantara</h4>
+                        <p class="text-muted small">Direktori tanaman lokal dengan tips perawatan yang relevan konteks Indonesia.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Care Reminders -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-bell fa-3x mb-3 icon-feature" style="color: var(--hijauin-accent);"></i>
+                        <h4 class="my-3">Sistem Pengingat Cerdas</h4>
+                        <p class="text-muted small">Jadwal penyiraman dan pemupukan otomatis agar perawatan konsisten.</p>
+                    </div>
+                </div>
+
+                 <!-- Feature 5: Interactive Education -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-graduation-cap fa-3x mb-3 icon-feature"></i>
+                        <h4 class="my-3">Edukasi Interaktif</h4>
+                        <p class="text-muted small">Belajar berkebun dengan bahasa awam yang mudah dipahami pemula.</p>
+                    </div>
+                </div>
+                
+                 <!-- Feature 6: Community Forum -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-users fa-3x mb-3 icon-feature" style="color: #0dcaf0;"></i>
+                        <h4 class="my-3">Forum Komunitas Digital</h4>
+                        <p class="text-muted small">Ruang berbagi foto, tips, dan bertanya langsung kepada sesama penghobi.</p>
+                    </div>
+                </div>
+
+                 <!-- Feature 7: Smart Chatbot -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-comment-dots fa-3x mb-3 icon-feature" style="color: #6f42c1;"></i>
+                        <h4 class="my-3">Chatbot Adaptif</h4>
+                        <p class="text-muted small">Asisten virtual yang belajar dari riwayat tanaman Anda untuk saran personal.</p>
+                    </div>
+                </div>
+                 <!-- Feature 8: Daily Progress Analysis -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-feature p-4 h-100 shadow-sm">
+                        <i class="fas fa-chart-line fa-3x mb-3 icon-feature" style="color: #fd7e14;"></i>
+                        <h4 class="my-3">Analisis Perkembangan Harian</h4>
+                        <p class="text-muted small">Pantau kesehatan tanaman dari waktu ke waktu dengan insight sistem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- D. Plant Catalog Section -->
+    <section class="page-section bg-light" id="catalog">
+        <div class="container px-4">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Katalog Tanaman Favorit Pemula</h2>
+                <h3 class="text-muted">Data akurat dan tips perawatan praktis untuk setiap jenis tanaman.</h3>
+            </div>
+            
+            <!-- Filter & Search (Forms) -->
+            <div class="row mb-5 g-3 align-items-center">
+                <div class="col-md-4">
+                    <select class="form-select rounded-pill" aria-label="Filter Kategori">
+                        <option selected>Filter Kategori: Semua</option>
+                        <option value="1">Hias</option>
+                        <option value="2">Herbal</option>
+                        <option value="3">Buah & Sayur</option>
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <input type="text" class="form-control rounded-pill" placeholder="Cari di Katalog (misal: Lidah Buaya, Sirih)">
+                </div>
+            </div>
+
+            <!-- Grid Cards Tanaman -->
+            <div class="row g-4">
+                
+                <!-- Catalog Card 1: Anggrek Bulan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow">
+                        <img src="https://cdn.grid.id/crop/0x0:0x0/780x800/photo/bobofoto/original/20106_anggrek-bulan-puspa-pesona-indonesia.JPG" class="card-img-top img-fluid rounded-top" alt="Anggrek Bulan" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">Anggrek Bulan</h5>
+                            <p class="card-text small text-muted">Bunga Nasional Indonesia yang cocok untuk indoor. Perawatan membutuhkan kelembaban tinggi.</p>
+                            <!-- Badges for Labels -->
+                            <span class="badge bg-primary me-2">Hias</span>
+                            <span class="badge bg-success me-2">Pemula Friendly</span>
+                            <!-- Tooltips for Info -->
+                            <span class="d-inline-block mt-3 me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cahaya Terang, Tidak Langsung">
+                                <i class="fas fa-sun text-warning"></i>
+                            </span>
+                             <span class="d-inline-block mt-3" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Siram 3-4 Hari Sekali">
+                                <i class="fas fa-tint text-info"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catalog Card 2: Lidah Buaya -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow">
+                        <img src="https://bibitnesia.biz.id/wp-content/uploads/2025/07/bibit-lidah-buaya-terbaik.webp" class="card-img-top img-fluid rounded-top" alt="Lidah Buaya" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">Lidah Buaya</h5>
+                            <p class="card-text small text-muted">Tanaman serbaguna, tahan banting, sangat cocok untuk pemula yang sibuk.</p>
+                            <span class="badge bg-success me-2">Herbal</span>
+                            <span class="badge bg-warning text-dark me-2">Low Maintenance</span>
+                            <span class="d-inline-block mt-3 me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cahaya Penuh/Sebagian">
+                                <i class="fas fa-sun text-warning"></i>
+                            </span>
+                             <span class="d-inline-block mt-3" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Siram Hanya Jika Tanah Kering">
+                                <i class="fas fa-tint text-info"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Catalog Card 3: Sirih Merah -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow">
+                        <img src="https://patella.id/wp-content/uploads/2022/12/daun-sirih-merah.jpeg" class="card-img-top img-fluid rounded-top" alt="Sirih Merah" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">Sirih Merah</h5>
+                            <p class="card-text small text-muted">Tanaman obat, merambat. Membutuhkan tempat teduh dan kelembaban konstan.</p>
+                            <span class="badge bg-success me-2">Herbal</span>
+                            <span class="badge bg-danger me-2">Perlu Perhatian</span>
+                            <span class="d-inline-block mt-3 me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cahaya Tidak Langsung / Teduh">
+                                <i class="fas fa-cloud-sun text-secondary"></i>
+                            </span>
+                             <span class="d-inline-block mt-3" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Siram Setiap Hari (Jaga Lembab)">
+                                <i class="fas fa-tint text-info"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <nav class="mt-5" aria-label="Katalog Tanaman">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    <li class="page-item active" aria-current="page"><a class="page-link" href="#" style="background-color: var(--hijauin-primary); border-color: var(--hijauin-primary);">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- E. Technology Demo Section -->
+    <section class="page-section bg-light" id="demo" style="background-color: #f1f1f1 !important;">
+        <div class="container px-4">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Sistem Cerdas Hijauin</h2>
+                <h3 class="text-muted">Simulasi fitur inti: Pemindaian Kamera & Chatbot.</h3>
+            </div>
+            
+            <div class="row justify-content-center g-5">
+                <!-- Simulasi Scan Form -->
+                <div class="col-lg-5">
+                    <h4 class="mb-4 text-center text-primary">Deteksi Penyakit</h4>
+                    <div class="card p-4 shadow-lg border-0">
+                        <p class="small text-muted mb-3">Upload foto close-up daun yang bergejala untuk diagnosis akurat.</p>
+                        <!-- Form Upload -->
+                        <div class="mb-4">
+                            <label for="formFile" class="form-label small">Upload Foto Daun/Tanaman</label>
+                            <input class="form-control" type="file" id="formFile">
+                        </div>
+                        <button type="button" class="btn btn-cta-primary w-100"><i class="fas fa-camera me-2"></i> Pindai & Diagnosis</button>
+                    </div>
+                </div>
+
+                <!-- Preview Hasil & Chatbot -->
+                <div class="col-lg-5">
+                    <h4 class="mb-4 text-center text-accent" style="color: var(--hijauin-accent) !important;">Chatbot Adaptif</h4>
+                    <div class="card p-4 shadow-lg border-0">
+                        <!-- Preview Hasil Identifikasi -->
+                        <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                            <i class="fas fa-check-circle fa-2x me-3"></i>
+                            <div>
+                                Identifikasi Sukses: Tanaman Anda adalah Tomat.
+                                <br><small>Diagnosis: Kurang Kalsium (Blight Ringan).</small>
+                            </div>
+                        </div>
+
+                        <!-- Chatbot Simulation Interface -->
+                        <div class="border rounded p-3 mb-3" style="height: 200px; overflow-y: scroll; background-color: var(--hijauin-card-light);">
+                            <div class="text-start small mb-2 text-muted">
+                                <i class="fas fa-robot me-1 text-primary"></i> Hijauin Bot: Berdasarkan hasil scan, Anda perlu menambahkan pupuk Kalsium.
+                            </div>
+                            <div class="text-end small mb-2">
+                                <span class="badge bg-secondary text-white">Apakah saya harus ganti tanah?</span>
+                            </div>
+                            <div class="text-start small mb-2 text-muted">
+                                <i class="fas fa-robot me-1 text-primary"></i> Hijauin Bot: Belum perlu. Fokus pada pupuk cair Kalsium. Saya sudah atur reminder di jadwal Anda.
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Tanya Chatbot...">
+                            <button class="btn btn-cta-primary" type="button"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. User Testimonials (Carousel) -->
+    <section class="page-section" id="testimonials">
+        <div class="container px-4">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Mereka yang Sudah Berhasil</h2>
+                <h3 class="text-muted">Testimoni nyata dari pengguna pemula.</h3>
+            </div>
+
+            <!-- Carousel for Testimonials -->
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+                </div>
+                
+                <div class="carousel-inner p-5 rounded-3 shadow">
+                    
+                    <!-- Testimonial 1 -->
+                    <div class="carousel-item active">
+                        <div class="text-center">
+                            <img src="https://preview.redd.it/sabrina-carpenter-highlight-v0-3lf66wzrjwsd1.jpeg?auto=webp&s=688b51058033aff02514f20f12a127f1bb7dd754" class="rounded-circle mb-2 border border-5 border-success"  style="height: 200px">
+                            <h4 class="mb-0">Sabrina Carpenter (26)</h4>
+                            <p class="text-muted">Penyanyi - <i class="fas fa-star text-warning"></i> 4.5/5 Rating</p>
+                            <!-- Quote -->
+                            <p class="lead fst-italic mx-auto mt-4" style="max-width: 700px;">"Deymmm Aplikasi yang sangat well-designed! Fitur Pengingat Perawatan dan Pemindaian Otomatis benar-benar menyelamatkan tanaman saya dari kematian. Sangat sempurna untuk saya yang super sibuk."</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="carousel-item">
+                        <div class="text-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/ELLE_TAIWAN_Seo_Yea-ji_2020.jpg" class="rounded-circle mb-2 border border-5 border-info" style="height: 200px">
+                            <h4 class="mb-0">Seo Yeji (35)</h4>
+                            <p class="text-muted">Aktris - <i class="fas fa-star text-warning"></i> 5/5 Rating</p>
+                            <!-- Quote -->
+                            <p class="lead fst-italic mx-auto mt-4" style="max-width: 700px;">"Saya suka belajar tentang tanaman lokal. Katalog Nusantara dan Forum Komunitas sangat supportive. Informasi perawatannya sederhana dan mudah dipraktikkan. Hijauin sangat membantu!"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. Community Section -->
+    <section class="page-section bg-light" id="community">
+        <div class="container px-4">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Forum Komunitas Hijauin</h2>
+                <h3 class="text-muted">Statistik Engagement dan Topik Hangat.</h3>
+            </div>
+
+            <!-- Grid: Featured Topics & Stats -->
+            <div class="row g-4">
+                
+                <!-- Featured Topics -->
+                <div class="col-lg-7">
+                    <div class="card p-4 h-100 shadow-sm border-0">
+                        <h4 class="card-title mb-4">Topik Terpopuler <span class="badge bg-danger ms-2">Live</span></h4>
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                Cara ampuh membasmi kutu putih pada monstera.
+                                <span class="badge bg-primary rounded-pill">30 Comments</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                Rekomendasi media tanam organik untuk anggrek bulan.
+                                <span class="badge bg-success rounded-pill">12 Komentar</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                Pamer Panen Cabai Rawit minggu ini!
+                                <span class="badge bg-warning text-dark rounded-pill">45 Likes</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- User Engagement Stats (Progress Bars) -->
+                <div class="col-lg-5">
+                    <div class="card p-4 h-100 shadow-sm border-0">
+                        <h4 class="card-title mb-4">Statistik Keberhasilan Aplikasi</h4>
+                        
+                        <div class="mb-3">
+                            <h6 class="small mb-1">Pengguna Konsisten (Aktif Harian)</h6>
+                            <!-- Progress Bar for Feature Highlights -->
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar bg-primary progress-bar-striped progress-bar-animated" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6 class="small mb-1">Rasio Identifikasi Akurat</h6>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">85%</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="small mb-1">Penurunan Lupa Perawatan</h6>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- H. Footer -->
+    <footer class="py-5" id="contact" style="background-color: var(--hijauin-dark);">
+        <div class="container px-4 text-white">
+            <div class="row g-4">
+                
+                <!-- Company Info & Social Media -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold mb-3"><span style="color: var(--hijauin-primary);"><i class="fas fa-leaf me-1"></i></span> Hijauin Agritech</h5>
+                    <p class="text-muted small">Solusi digital ramah lingkungan dari Telkom University. Mendorong *urban gardening* yang inklusif di era digital.</p>
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-outline-light rounded-circle btn-social me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-light rounded-circle btn-social me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-light rounded-circle btn-social me-2"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links & Contact Form -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold mb-3">Tanyakan Pada Kami</h5>
+                    <!-- Forms for Contact -->
+                    <form>
+                        <div class="mb-3">
+                            <input class="form-control form-control-sm rounded-pill" type="email" placeholder="Email Anda" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control form-control-sm rounded" rows="3" placeholder="Pesan Anda"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-cta-primary text-white rounded-pill">Kirim Pesan</button>
+                    </form>
+                </div>
+
+                <!-- Download App Badges -->
+                <div class="col-lg-4 col-md-12">
+                    <h5 class="fw-bold mb-3">Dapatkan Aplikasi Sekarang</h5>
+                    <p class="small text-muted">Aplikasi gratis tersedia di platform favorit Anda.</p>
+                    <img src="https://placehold.co/150x50/000000/FFFFFF?text=App+Store" class="img-fluid rounded me-2 mb-2 shadow" alt="App Store Badge">
+                    <img src="https://placehold.co/150x50/000000/FFFFFF?text=Google+Play" class="img-fluid rounded mb-2 shadow" alt="Google Play Badge">
+                </div>
+            </div>
+        </div>
+        <!-- Copyright -->
+        <div class="container mt-5 text-center small text-muted border-top border-secondary pt-3">
+            &copy; 2025 Hijauin Agritech. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.1 CDN for JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+
+    <script>
+        // JavaScript for Tooltips initialization (Wajib untuk Tooltip)
+        document.addEventListener('DOMContentLoaded', function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+        });
+
+        // JavaScript for Dark Mode Toggle (Bonus)
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const setDarkMode = (isDark) => {
+            if (isDark) {
+                body.classList.add('dark-mode');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                darkModeToggle.style.color = 'var(--hijauin-accent)';
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                darkModeToggle.style.color = 'var(--hijauin-dark)';
+                localStorage.setItem('darkMode', 'false');
+            }
+        };
+
+        // Check user's preference on load
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        setDarkMode(isDarkMode);
+
+        darkModeToggle.addEventListener('click', () => {
+            setDarkMode(!body.classList.contains('dark-mode'));
+        });
+    </script>
+</body>
+</html>
